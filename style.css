@@ -101,3 +101,18 @@ header p {
     height: auto;
     display: block;
 }
+
+.image-pair {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  clear: both;
+  margin: 2rem 0;
+}
+
+.image-pair img {
+  width: auto; 
+  height: 5rem;
+  border-radius: 6px;
+  display: block;
+}

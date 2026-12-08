@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Spectral Unmixing Model</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="text">
+                <h3><a href="/index.html">< Back</a></h3>
+            </div>
+        </header>
+
+        <section>
+            <div class="project-desc">
+                <br>
+                <h1>Spectral Unmixing Model</h1>
+                <a href="https://github.com/ethanvu173/DL-Onboarding-Project" target="_blank">GitHub Repository</a>
+                <p>Oct 2026 - Nov 2026<br>Languages: Python</p>
+                <p>
+                    Made for the University of Toronto Aerospace Team (UTAT) Space Systems, this was the
+                    onboarding project for the Deep Learning Team. UTAT Space Systems had the task of 
+                    determining crop residue from satellite imaging data. Real world data can be messy,
+                    so a sophisticated method to identify crop residue is needed. This project aimed to
+                    recreate those methods using manually constructed deep learning models, tuning to
+                    reach improved results. The final model, its alterations, performance, and
+                    recommendations were formally documented in a report submitted to UTAT Space Systems.
+                </p>
+                <h3>Original Problem</h3>
+                <p>
+                    UTAT Space Systems has been developing FINCH (Field Imaging Nanosatellite for Crop
+                    Residue Hyperspectral Mapping), a miniature satellite with the goal of detecting crop
+                    residue for agricultural monitoring. Crop residue is the leftover plant matter after
+                    the harvesting of crops. FINCH uses hyperspectral imaging, meaning the images it collects
+                    have data on dozens of wavelengths ranging from 900-1700 nm. In contrast, normal cameras
+                    take images with only three wavelengths, red, green, and blue. Hyperspectral data allows
+                    the identification of crops, crop residue, and soil, with superior perfomance to standard images.</p>
+                    <p>Each pixel FINCH takes may contain a fraction of soil, green vegetation, and crop residue.
+                    To determine this fraction, a <b>spectral unmixer</b> processes the hyperspectral data,
+                    "unmixing" each component to determine their composition. This unmixer
+                    takes the form of a deep learning model.
+                </p>
+                <h3>Data</h3>
+                <div class="video-wrap">
+                    <img src="spectra.png" alt="Graph of hyperspectral data" style="width:22rem;">
+                    <p class="caption">
+                        A visualization of the dataset, showing a select number of hyperspectral images and wavelengths present.
+                    </p>
+                </div>
+                <p>
+                    To train the deep learning model, a dataset provided by UTAT was used, containing 1723 
+                    hyperspectral images with wavelengths from 400-2090 nm. Each image had the fraction of
+                    green vegetation <b>(GV)</b>, non-photosynthetic vegetation <b>(NPV)</b> or crop residue, 
+                    and <b>soil</b>. These fractions are referred to as <b>endmembers</b>.
+                    The unmixing model accepts this spectral data and outputs a prediction on the fraction of
+                    each endmember. When using the dataset, it was split into 70% training, 15% validation to ensure training
+                    was successful, and 15% testing.
+                </p>
+                <h3>Model Architecture</h3>
+                <p>
+                    The model is a multilayer perceptron (MLP), a type of artificial neural network. It is made
+                    up of perceptrons, algorithms inspired by biological neurons. Perceptrons are arranged into
+                    multiple layers, and data is passed from a perceptron in one layer to every perceptron in
+                    the next layer. At each perceptron, patterns are learned and the data is manipulated until
+                    it reaches the last layer, or output layer, where the final prediction is made. 
+                </p>
+                <p>
+                    The constructed unmixing model had 2 hidden layers, layers in between the input and output layer,
+                    with 128 perceptrons in each (known as hidden neurons). For the technically inclined, each hidden layer underwent ReLU 
+                    activation, with the output layer undergoing Softmax activation. Training consisted of 100 
+                    epochs, and the optimizer was AdamW. 
+                </p>
+                <h3>Performance and Alterations</h3>
+                <div class="video-wrap">
+                    <img src="performance.png" alt="Graph of true vs. predicted abundancies" style="width:22rem;">
+                    <p class="caption">
+                        The predictions of the first unmixer, plotted against the actual data. The relation
+                        shows that the predictions are generally close to the true data, indicating good performance
+                    </p>
+                </div>
+                <p>
+                    The initial unmixing model performed very well. Performance was measured using a metric known
+                    as R² (R-squared). R² ranges from 0-1 and a higher R² score is generally better, although
+                    it alone does not guarantee a good model. Still, the unmixer scored high R² scores, averaging 0.903
+                    across all three endmembers during testing. However, NPV R² scores fell considerably below
+                    the average at around 0.858, suggesting crop residue may be more difficult to determine. This is 
+                    a particular issue for FINCH, as its main goal is to detect crop residue. 
+                </p>
+                <p>
+                    The graph to the right shows that the unmixer's predictions generally align with the actual data,
+                    indicating its strong performance.
+                </p>
+                <p>
+                    To improve perfomance, several alterations to the model's architecture were made. These included
+                    changing the number of hidden neurons and layers, altering the activation function, and changing
+                    the initial data processing scaler function. Despite these changes, no significant and consistent 
+                    changes in performance were observed. This suggests improving the model is not reliant on 
+                    architectural changes, but rather amount of data. However, this type of hyperspectral data is 
+                    rare and very difficult to collect, necessitating a relaible form of artificial data generation 
+                    for use in training unmixing models.
+                </p>
+                <h3>Libraries and Resources Used</h3><p>
+                <a href="https://pytorch.org/">- PyTorch</a><br>
+                <a href="https://scikit-learn.org/stable/" target="_blank">- scikit-learn</a><br>
+                <a href="https://numpy.org/" target="_blank">- NumPy</a><br>
+                <a href="https://matplotlib.org/" target="_blank">- matplotlib</a><br>
+                </p>
+        </section>
+    </body>
+</html>

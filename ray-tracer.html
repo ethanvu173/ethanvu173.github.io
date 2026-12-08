@@ -16,13 +16,13 @@
             <div class="project-desc">
                 <br>
                 <h1>Multithreading Ray Tracing Engine</h1>
-                <a href="https://github.com/ethanvu173/HomemadeRayTracing" target="_blank">Github</a>
+                <a href="https://github.com/ethanvu173/HomemadeRayTracing" target="_blank">Github Repository</a>
                 <p>May 2026 - Jun 2026<br>Languages: C, C++</p>
                 <p>
-                    This was a project to create a practical application with multithreading.
+                    A personal project to create a practical application with multithreading.
                     CUDA (Compute Unified Device Architecture) is a software platform that 
                     has been used to greatly accelerate heavy processing tasks like 
-                    artificial intelligence. This project took a conventional ray tracing program 
+                    machine learning. This project took a conventional ray tracing program 
                     and used CUDA to vastly improve performance, providing a clear and interactive
                     analogue for how this technology is used in other applications. 
                 </p>
@@ -43,10 +43,8 @@
                 <div class="video-wrap">
                     <img src="raytracedimage.png" alt="Multiple objects rendered using the ray tracing program">
                     <p class="caption">
-                        This scene contains two lambertian triangles, 2 lambertian spheres (red & blue)
-                        2 metal spheres (yellow & bottom reflective sphere), and 2 dielectric spheres
-                        (left-most & top sphere). Technically, the left-most sphere is actually two 
-                        spheres to create a hollow centre.
+                        This scene contains various lambertian, metal, and dielectric objects. Ray
+                        behavior is treated differently for each material type.
                     </p>
                 </div>
                 <p>
@@ -75,7 +73,7 @@
                 <p>
                     Such a process is computationaly intensive. Each ray may bounce dozens or
                     hundreds of times (depending on the hard-coded limit), and there may be
-                    hundreds of thousands of rays. Accordingly, the Shirley's single-threaded
+                    hundreds of thousands of rays. Accordingly, Shirley's single-threaded
                     implementation takes around 12 seconds to calculate the image to the right.
                 </p>
                 <h3>Multithreading</h3>
@@ -90,16 +88,15 @@
                     The first step to accelerating this program is CPU multithreading. This splits 
                     the task among all the CPU's cores instead of just one. Each core is assigned 
                     a section of the screen to render and they are all rendered simultaneously. 
-                    This reduces the rendering time to about 4 seconds, for the same scene on the 
-                    right. 
+                    This reduces the rendering time to about 4 seconds for the scene in the first image.
                 </p>
                 <p>
                     Finally, taking advantage of the GPU's thousands of cores, the CUDA
-                    implementation brings the largest performance boost. Essentially, a new ray 
+                    implementation brings the largest performance boost. A seperate ray 
                     tracing engine had to be made to use CUDA-compatible data types. However, CUDA 
                     was able to render an image in around 65 ms, down from 4,000 ms for CPU 
                     multithreading and 12,000 ms for singlethreading. Such performance gains 
-                    enable images to be rendered in real time, to form an interactive video. The 
+                    enable images to be rendered in real time, enabling an interactive environment. The 
                     same scene can be rendered at ~30 frames per second. 
                 </p>
                 <p>
